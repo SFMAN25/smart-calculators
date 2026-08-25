@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الحاسبات الذكية - أدوات مالية وصحية</title>
+    <meta name="description" content="مجموعة حاسبات احترافية لحساب الخصومات، أرباح التداول والـ Crypto، النسبة المئوية، والسعرات الحرارية.">
+    <!-- Google AdSense Script Head -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2192894299916157" crossorigin="anonymous"></script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tajawal Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header & Logo */
+        header {
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            padding: 1.2rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo i {
+            color: #38bdf8;
+            font-size: 1.8rem;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 92%;
+            margin: 25px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Ads Container Container */
+        .ad-container {
+            width: 100%;
+            text-align: center;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        /* Tabs Styling */
+        .tabs-header {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: #e2e8f0;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Calculator Cards */
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .calc-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-field label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .input-field input, .input-field select {
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background: #f8fafc;
+            transition: border 0.2s;
+        }
+
+        .input-field input:focus, .input-field select:focus {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .calc-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Results Box */
+        .results-grid {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .result-card {
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            text-align: center;
+            border-right: 4px solid var(--primary);
+        }
+
+        .result-card.highlight {
+            border-right-color: var(--accent);
+            background: #ecfdf5;
+        }
+
+        .result-card span {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .result-card div {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        /* Developer Footer Card */
+        .dev-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dev-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #38bdf8;
+        }
+
+        .dev-card p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .contact-btn {
+            padding: 10px 18px;
+            background: #22c55e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-calculator"></i>
+            <span>حاسبات المبيعات والأعمال الذكية</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- AdSense Top Banner -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-2192894299916157"
+                 data-ad-slot="9134461397"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-header">
+            <button class="tab-btn active" onclick="openTab(event, 'tab-company')">
+                <i class="fa-solid fa-file-invoice-dollar"></i> خصومات الشركات والمبيعات
+            </button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-trading')">
+                <i class="fa-solid fa-chart-line"></i> التداول والـ Crypto
+            </button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-discount')">
+                <i class="fa-solid fa-percent"></i> النسب المئوية والخصم
+            </button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-fitness')">
+                <i class="fa-solid fa-dumbbell"></i> السعرات والماكروز
+            </button>
+        </div>
+
+        <!-- 1. حاسبة خصومات الشركات والمبيعات -->
+        <div id="tab-company" class="tab-content active">
+            <div class="calc-title">
+                <i class="fa-solid fa-building-columns" style="color: var(--primary);"></i>
+                <span>حاسبة الخصم التجاري وفواتير الشركات</span>
+            </div>
+            <div class="input-grid">
+                <div class="input-field">
+                    <label>المبلغ الإجمالي للفاتورة / البضاعة ($/ج.م):</label>
+                    <input type="number" id="compAmount" placeholder="مثال: 10000" step="any">
+                </div>
+                <div class="input-field">
+                    <label>نسبة الخصم الأولى (%):</label>
+                    <input type="number" id="compDisc1" placeholder="مثال: 10" step="any">
+                </div>
+                <div class="input-field">
+                    <label>نسبة خصم إضافي إن وجد (%):</label>
+                    <input type="number" id="compDisc2" placeholder="مثال: 5" value="0" step="any">
+                </div>
+                <div class="input-field">
+                    <label>نسبة ضريبة المبيعات/القيمة المضافة (%):</label>
+                    <input type="number" id="compTax" placeholder="مثال: 14" value="0" step="any">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calcCompanyDiscount()">حساب تفاصيل الفاتورة</button>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span>المبلغ الأصلي</span>
+                    <div id="resCompOriginal">0.00</div>
+                </div>
+                <div class="result-card">
+                    <span>قيمة إجمالي الخصم</span>
+                    <div id="resCompDiscount">0.00</div>
+                </div>
+                <div class="result-card">
+                    <span>قيمة الضريبة المضافة</span>
+                    <div id="resCompTax">0.00</div>
+                </div>
+                <div class="result-card highlight">
+                    <span>الصافي المطلوب دفعه</span>
+                    <div id="resCompNet">0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. حاسبة أرباح التداول -->
+        <div id="tab-trading" class="tab-content">
+            <div class="calc-title">
+                <i class="fa-solid fa-coins" style="color: #f59e0b;"></i>
+                <span>حاسبة أرباح التداول والأسهم (مع الرافعة)</span>
+            </div>
+            <div class="input-grid">
+                <div class="input-field">
+                    <label>سعر الدخول ($):</label>
+                    <input type="number" id="tradeEntry" placeholder="مثال: 50" step="any">
+                </div>
+                <div class="input-field">
+                    <label>سعر الخروج ($):</label>
+                    <input type="number" id="tradeExit" placeholder="مثال: 65" step="any">
+                </div>
+                <div class="input-field">
+                    <label>رأس المال المستثمر ($):</label>
+                    <input type="number" id="tradeCapital" placeholder="مثال: 500" step="any">
+                </div>
+                <div class="input-field">
+                    <label>الرافعة المالية (Leverage):</label>
+                    <input type="number" id="tradeLeverage" value="1" min="1" step="any">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calcTrading()">حساب الربح والصفقة</button>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span>حجم الصفقة الإجمالي</span>
+                    <div id="resTradeVolume">$0.00</div>
+                </div>
+                <div class="result-card highlight">
+                    <span>صافي الربح / الخسارة</span>
+                    <div id="resTradeProfit">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <span>نسبة العائد (ROI)</span>
+                    <div id="resTradeROI">0.00%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. حاسبة النسبة المئوية -->
+        <div id="tab-discount" class="tab-content">
+            <div class="calc-title">
+                <i class="fa-solid fa-tags" style="color: var(--accent);"></i>
+                <span>حاسبة الخصومات والتنزيلات السريعة</span>
+            </div>
+            <div class="input-grid">
+                <div class="input-field">
+                    <label>السعر الأصلي للمنتج:</label>
+                    <input type="number" id="discPrice" placeholder="مثال: 250" step="any">
+                </div>
+                <div class="input-field">
+                    <label>نسبة الخصم (%):</label>
+                    <input type="number" id="discPercent" placeholder="مثال: 20" step="any">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calcSimpleDiscount()">حساب السعر بعد الخصم</button>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span>المبلغ المحسوم (الموفر)</span>
+                    <div id="resDiscSaved">0.00</div>
+                </div>
+                <div class="result-card highlight">
+                    <span>السعر النهائي بعد الخصم</span>
+                    <div id="resDiscFinal">0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. حاسبة السعرات BMR & Macros -->
+        <div id="tab-fitness" class="tab-content">
+            <div class="calc-title">
+                <i class="fa-solid fa-heart-pulse" style="color: #ec4899;"></i>
+                <span>حاسبة معدل السعرات والماكروز (Fitness Calculator)</span>
+            </div>
+            <div class="input-grid">
+                <div class="input-field">
+                    <label>الجنس:</label>
+                    <select id="fitGender">
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label>الوزن (كجم):</label>
+                    <input type="number" id="fitWeight" placeholder="مثال: 75">
+                </div>
+                <div class="input-field">
+                    <label>الطول (سم):</label>
+                    <input type="number" id="fitHeight" placeholder="مثال: 175">
+                </div>
+                <div class="input-field">
+                    <label>العمر:</label>
+                    <input type="number" id="fitAge" placeholder="مثال: 23">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="calcFitness()">حساب السعرات اليومية</button>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span>الأيض الأساسي (BMR)</span>
+                    <div id="resFitBMR">0 كالوري</div>
+                </div>
+                <div class="result-card highlight">
+                    <span>احتياج الحفاظ على الوزن</span>
+                    <div id="resFitTDEE">0 كالوري</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AdSense Bottom Banner -->
+        <div class="ad-container">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-2192894299916157"
+                 data-ad-slot="9134461397"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <!-- Developer Contact Card -->
+        <section class="dev-card">
+            <div>
+                <h3>محتاج أداة برمجية مخصصة لشركتك أو نظام لإدارة المبيعات؟</h3>
+                <p>تطوير وبرمجة حلول الويب والبرمجيات الاحترافية بواسطة <strong>عبد الرحمن فوزي</strong>.</p>
+            </div>
+            <a href="https://wa.me/201234567890" target="_blank" class="contact-btn">
+                <i class="fa-brands fa-whatsapp"></i> تواصل معي واتساب
+            </a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - تطوير وتصميم عبد الرحمن فوزي</p>
+    </footer>
+
+    <script>
+        // Tab switching
+        function openTab(evt, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // 1. Company Discount Calculator
+        function calcCompanyDiscount() {
+            const amount = parseFloat(document.getElementById('compAmount').value) || 0;
+            const d1 = parseFloat(document.getElementById('compDisc1').value) || 0;
+            const d2 = parseFloat(document.getElementById('compDisc2').value) || 0;
+            const tax = parseFloat(document.getElementById('compTax').value) || 0;
+
+            let current = amount;
+            let totalDiscount = 0;
+
+            // Apply First Discount
+            const disc1Val = current * (d1 / 100);
+            totalDiscount += disc1Val;
+            current -= disc1Val;
+
+            // Apply Second Discount
+            const disc2Val = current * (d2 / 100);
+            totalDiscount += disc2Val;
+            current -= disc2Val;
+
+            // Apply Tax
+            const taxVal = current * (tax / 100);
+            const netFinal = current + taxVal;
+
+            document.getElementById('resCompOriginal').innerText = amount.toFixed(2);
+            document.getElementById('resCompDiscount').innerText = totalDiscount.toFixed(2);
+            document.getElementById('resCompTax').innerText = taxVal.toFixed(2);
+            document.getElementById('resCompNet').innerText = netFinal.toFixed(2);
+        }
+
+        // 2. Trading Profit Calculator
+        function calcTrading() {
+            const entry = parseFloat(document.getElementById('tradeEntry').value) || 0;
+            const exit = parseFloat(document.getElementById('tradeExit').value) || 0;
+            const capital = parseFloat(document.getElementById('tradeCapital').value) || 0;
+            const lev = parseFloat(document.getElementById('tradeLeverage').value) || 1;
+
+            if (entry <= 0 || capital <= 0) return;
+
+            const totalVolume = capital * lev;
+            const priceChange = ((exit - entry) / entry);
+            const profit = totalVolume * priceChange;
+            const roi = (profit / capital) * 100;
+
+            document.getElementById('resTradeVolume').innerText = '$' + totalVolume.toFixed(2);
+            
+            const pEl = document.getElementById('resTradeProfit');
+            pEl.innerText = '$' + profit.toFixed(2);
+            pEl.style.color = profit >= 0 ? 'var(--accent)' : 'var(--danger)';
+
+            const rEl = document.getElementById('resTradeROI');
+            rEl.innerText = roi.toFixed(2) + '%';
+            rEl.style.color = roi >= 0 ? 'var(--accent)' : 'var(--danger)';
+        }
+
+        // 3. Simple Discount Calculator
+        function calcSimpleDiscount() {
+            const price = parseFloat(document.getElementById('discPrice').value) || 0;
+            const percent = parseFloat(document.getElementById('discPercent').value) || 0;
+
+            const saved = price * (percent / 100);
+            const final = price - saved;
+
+            document.getElementById('resDiscSaved').innerText = saved.toFixed(2);
+            document.getElementById('resDiscFinal').innerText = final.toFixed(2);
+        }
+
+        // 4. Fitness Calculator
+        function calcFitness() {
+            const gender = document.getElementById('fitGender').value;
+            const weight = parseFloat(document.getElementById('fitWeight').value) || 0;
+            const height = parseFloat(document.getElementById('fitHeight').value) || 0;
+            const age = parseFloat(document.getElementById('fitAge').value) || 0;
+
+            if (!weight || !height || !age) return;
+
+            let bmr = 0;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            const tdee = bmr * 1.375;
+
+            document.getElementById('resFitBMR').innerText = Math.round(bmr) + ' كالوري';
+            document.getElementById('resFitTDEE').innerText = Math.round(tdee) + ' كالوري';
+        }
+    </script>
+</body>
+</html>
